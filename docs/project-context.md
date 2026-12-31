@@ -1,6 +1,17 @@
 # Project Context — MDM-Diff-py
 
-> Last updated: 2026-11-15
+> Last updated: 2026-12-31
+> (2026-12-31) Migrated the vendored pinliner submodule's generated loader off the
+> legacy import protocol. `InlinerImporter` now implements `create_module` +
+> `exec_module` (the modern `importlib` loader protocol) instead of the deprecated
+> `load_module()`, and the dead `find_module()` was removed. This eliminates the
+> `ImportWarning: InlinerImporter.exec_module() not found; falling back to
+> load_module()` that every inlined module printed on Python 3.11 (and would have
+> raised on Python 3.12+). The pinliner pointer was bumped to `8e6640e` (pushed to
+> `The-city-not-present/pinliner`) across the whole tree: the root
+> `src_dev_build/lib/pinliner`, `mdmreadpy`'s `src_dev_build/lib/pinliner`, and
+> `mdmreportpy`'s `src_dev_build/lib/pinliner` (via `mdmreadpy` →
+> `mdmreportpy` → pinliner).
 > (2026-11-15) Corrected `mdmreadpy/docs/mdd-model.md`: "scalar" vs "non-scalar" is
 > about the stored response, not whether a field has sub-fields. Any field can carry
 > **helper fields** (`.HelperFields`) — nested sub-fields such as an `OtherSpec` text
